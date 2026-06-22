@@ -1,0 +1,2504 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude 설치와 사용 가이드</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --paper: #242930;
+      --ink: #fff8ea;
+      --muted: #eadcc8;
+      --line: rgba(255, 248, 234, 0.22);
+      --accent: #ff9a76;
+      --accent-dark: #d66e4a;
+      --green: #56b892;
+      --blue: #9cc8ff;
+      --gold: #f4c86a;
+      --code-bg: #0d1117;
+      --code-ink: #fff8ea;
+      --sidebar: #171a20;
+      --sidebar-muted: #eadcc8;
+      --sidebar-active: #f4c38d;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 82% 10%, rgba(244, 195, 141, 0.28), transparent 34rem),
+        linear-gradient(135deg, #f8f5ee 0%, #ece7dd 54%, #f3f0e8 100%);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    code,
+    pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    .layout {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 292px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 28px 22px;
+      overflow-y: auto;
+      color: #fffaf0;
+      background: var(--sidebar);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 26px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .logo-lockup {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      width: 100%;
+      padding: 12px;
+      color: inherit;
+      text-align: left;
+      background: linear-gradient(145deg, #2f333b, #1e2229);
+      border: 1px solid rgba(244, 195, 141, 0.32);
+      border-radius: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 234, 0.08), 0 14px 30px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .logo-lockup:hover,
+    .logo-lockup:focus {
+      border-color: #f4c38d;
+      outline: none;
+    }
+
+    .mark {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      color: #171a20;
+      background: #f4c38d;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: 950;
+      line-height: 1;
+      box-shadow: inset 0 -8px 0 rgba(141, 63, 44, 0.18);
+    }
+
+    .brand h1 {
+      margin: 0;
+      color: #fff8ea;
+      font-size: 20px;
+      line-height: 1.05;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .brand h1 span {
+      display: block;
+    }
+
+    .brand p {
+      margin: 0;
+      color: var(--sidebar-muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    h1,
+    h2,
+    h3,
+    .badge,
+    .tab-button,
+    .nav-group-title,
+    .home-tool-card strong,
+    .tool-card h3,
+    .card h3,
+    .install-card h3,
+    .roadmap-step h3,
+    .footer h2,
+    .footer h3 {
+      text-transform: uppercase;
+    }
+
+    .nav-title {
+      margin: 22px 0 8px;
+      color: #dacdbd;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: grid;
+      gap: 14px;
+    }
+
+    .nav-group {
+      display: grid;
+      gap: 5px;
+      padding: 10px 0 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .nav-group:last-child {
+      border-bottom: 0;
+    }
+
+    .nav-group-title {
+      margin: 0 0 3px;
+      padding: 0 10px;
+      color: #171a20;
+      background: #f4c38d;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.8;
+    }
+
+    .nav-group-note {
+      margin: -2px 0 5px;
+      padding: 0 10px;
+      color: var(--sidebar-muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 38px;
+      padding: 8px 10px;
+      color: #f6efe3;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .nav a.sub {
+      min-height: 34px;
+      padding-left: 24px;
+      color: #ddd4c5;
+      font-size: 13px;
+    }
+
+    .nav a:hover,
+    .nav a:focus {
+      color: var(--sidebar-active);
+      background: rgba(255, 255, 255, 0.08);
+      outline: none;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 999px;
+      background: currentColor;
+      opacity: 0.75;
+    }
+
+    .main {
+      padding: 38px clamp(20px, 5vw, 72px) 80px;
+    }
+
+    .tool-tabs {
+      position: sticky;
+      top: 0;
+      z-index: 8;
+      max-width: 1180px;
+      margin: 0 auto 22px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      background: rgba(38, 41, 47, 0.96);
+      border: 1px solid rgba(23, 26, 32, 0.72);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .tab-list {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tab-button {
+      min-height: 44px;
+      padding: 9px 12px;
+      color: #fff8ea;
+      background: #2f333b;
+      border: 1px solid rgba(255, 248, 234, 0.16);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-button:hover,
+    .tab-button:focus {
+      color: #171a20;
+      background: #f4c38d;
+      outline: none;
+    }
+
+    .tab-button[aria-selected="true"] {
+      color: #171a20;
+      background: #f4c38d;
+      border-color: #f4c38d;
+      box-shadow: inset 0 -4px 0 rgba(141, 63, 44, 0.18);
+    }
+
+    .account-button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      color: #fff8ea;
+      background: #171a20;
+      border: 1px solid rgba(244, 195, 141, 0.36);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .account-dot {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      color: #171a20;
+      background: #f4c38d;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .account-button:hover,
+    .account-button:focus {
+      border-color: #f4c38d;
+      outline: none;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 28px;
+      align-items: stretch;
+      margin: 0 auto 30px;
+      max-width: 1180px;
+    }
+
+    .hero-copy {
+      padding: clamp(28px, 5vw, 54px);
+      color: #fff9ef;
+      background:
+        linear-gradient(135deg, rgba(24, 27, 33, 0.98), rgba(65, 47, 43, 0.98)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23f4c38d' stroke-opacity='.18'%3E%3Cpath d='M25 80h190M25 160h190M80 25v190M160 25v190'/%3E%3Ccircle cx='120' cy='120' r='70'/%3E%3C/g%3E%3C/svg%3E");
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      color: #f4c38d;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .hero h2 {
+      margin: 0;
+      max-width: 780px;
+      font-size: clamp(36px, 6vw, 72px);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      margin: 22px 0 0;
+      max-width: 720px;
+      color: #fff1dd;
+      font-size: clamp(17px, 2vw, 20px);
+    }
+
+    .quick-panel {
+      display: grid;
+      gap: 16px;
+      padding: 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .terminal {
+      overflow: hidden;
+      background: var(--code-bg);
+      border-radius: 8px;
+      color: var(--code-ink);
+    }
+
+    .terminal-bar {
+      display: flex;
+      gap: 7px;
+      padding: 12px 14px;
+      background: #171512;
+    }
+
+    .terminal-bar span {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #c95d3c;
+    }
+
+    .terminal-bar span:nth-child(2) {
+      background: #d7a846;
+    }
+
+    .terminal-bar span:nth-child(3) {
+      background: #4a9a78;
+    }
+
+    .terminal pre {
+      margin: 0;
+      padding: 18px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .status {
+      padding: 12px;
+      color: var(--ink);
+      background: #303640;
+      border: 1px solid rgba(255, 248, 234, 0.18);
+      border-radius: 8px;
+    }
+
+    .status strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .status span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .content {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    section {
+      scroll-margin-top: 24px;
+      padding: clamp(24px, 4vw, 36px);
+      color: var(--ink);
+      background: rgba(36, 41, 48, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    section h2 {
+      position: relative;
+      margin: 6px 0 18px;
+      padding: 0 0 12px 18px;
+      color: #fff8ea;
+      font-size: clamp(30px, 3.5vw, 46px);
+      line-height: 1.08;
+      letter-spacing: 0;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    section h2::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 3px;
+      width: 6px;
+      height: calc(100% - 14px);
+      min-height: 34px;
+      background: #f4c38d;
+      border-radius: 999px;
+      box-shadow: 0 0 18px rgba(244, 195, 141, 0.45);
+    }
+
+    section h2::after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      bottom: 0;
+      width: min(220px, 55%);
+      height: 3px;
+      background: linear-gradient(90deg, #f4c38d, rgba(244, 195, 141, 0));
+      border-radius: 999px;
+    }
+
+    section h3 {
+      margin: 30px 0 10px;
+      color: #f4c38d;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .card h3,
+    .install-card h3,
+    .tool-card h3,
+    .roadmap-step h3 {
+      color: #fff8ea;
+      text-shadow: none;
+    }
+
+    section p {
+      margin: 10px 0;
+      color: #fff2df;
+    }
+
+    .lead {
+      max-width: 820px;
+      color: #fff0d8;
+      font-size: 18px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .card {
+      padding: 18px;
+      background: #303640;
+      border: 1px solid rgba(255, 248, 234, 0.18);
+      border-radius: 8px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .tool-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .tool-card {
+      display: grid;
+      gap: 10px;
+      min-height: 190px;
+      padding: 18px;
+      background: linear-gradient(145deg, #343b46, #2a3039);
+      border: 1px solid rgba(244, 195, 141, 0.28);
+      border-radius: 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 234, 0.08);
+    }
+
+    .tool-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: #171a20;
+      background: #f4c38d;
+      border-radius: 8px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .tool-card h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .tool-card p {
+      margin: 0;
+      color: #fff2df;
+    }
+
+    .tool-card strong {
+      color: #f4c38d;
+    }
+
+    .home-tools {
+      max-width: 1180px;
+      margin: 0 auto 24px;
+      padding: 22px;
+      background: rgba(36, 41, 48, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .home-tools-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .home-tools-head h2 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 32px);
+      line-height: 1.2;
+    }
+
+    .home-tools-head p {
+      margin: 0;
+      max-width: 520px;
+      color: #fff0d8;
+    }
+
+    .home-tool-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .home-tool-card {
+      position: relative;
+      display: grid;
+      gap: 10px;
+      min-height: 180px;
+      padding: 16px;
+      padding-top: 22px;
+      color: #fff8ea;
+      text-align: left;
+      background: #303640;
+      border: 1px solid rgba(244, 195, 141, 0.24);
+      border-radius: 8px;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .home-tool-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--brand-color, #f4c38d);
+      border-radius: 8px 8px 0 0;
+      box-shadow: 0 0 18px rgba(244, 195, 141, 0.22);
+    }
+
+    .home-tool-card[data-brand="claude"] {
+      --brand-color: #d97757;
+    }
+
+    .home-tool-card[data-brand="github"] {
+      --brand-color: #f0f6fc;
+    }
+
+    .home-tool-card[data-brand="supabase"] {
+      --brand-color: #3ecf8e;
+    }
+
+    .home-tool-card[data-brand="vercel"] {
+      --brand-color: #ffffff;
+    }
+
+    .home-tool-card[data-brand="vscode"] {
+      --brand-color: #42a5f5;
+    }
+
+    .home-tool-card:hover,
+    .home-tool-card:focus {
+      border-color: #f4c38d;
+      box-shadow: 0 0 0 3px rgba(244, 195, 141, 0.18);
+      outline: none;
+    }
+
+    .home-tool-card strong {
+      color: #f4c38d;
+      font-size: 16px;
+    }
+
+    .home-tool-card span {
+      color: #fff2df;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .setup-roadmap {
+      max-width: 1180px;
+      margin: 0 auto 24px;
+      padding: 22px;
+      background: rgba(36, 41, 48, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .roadmap-step {
+      position: relative;
+      min-height: 210px;
+      padding: 16px;
+      background: #303640;
+      border: 1px solid rgba(244, 195, 141, 0.24);
+      border-radius: 8px;
+    }
+
+    .roadmap-step::after {
+      content: "";
+      position: absolute;
+      top: 32px;
+      right: -10px;
+      width: 18px;
+      height: 2px;
+      background: #f4c38d;
+    }
+
+    .roadmap-step:last-child::after {
+      display: none;
+    }
+
+    .roadmap-num {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      color: #171a20;
+      background: #f4c38d;
+      border-radius: 50%;
+      font-weight: 900;
+    }
+
+    .roadmap-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .copy-step {
+      min-width: 54px;
+      min-height: 32px;
+      padding: 6px 10px;
+      color: #171a20;
+      background: #f4c38d;
+      border: 0;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .copy-step:hover,
+    .copy-step:focus {
+      background: #ffe0b8;
+      outline: none;
+    }
+
+    .copy-step.copied {
+      background: #56b892;
+      color: #0d1117;
+    }
+
+    .roadmap-step h3 {
+      margin: 14px 0 8px;
+      font-size: 17px;
+    }
+
+    .roadmap-step p {
+      margin: 0;
+      color: #fff2df;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .roadmap-step strong {
+      color: #f4c38d;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      padding: 3px 9px;
+      color: #171a20;
+      background: #f4c38d;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .install-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .install-card {
+      padding: 18px;
+      background: #303640;
+      border: 1px solid rgba(255, 248, 234, 0.18);
+      border-radius: 8px;
+    }
+
+    .install-card h3 {
+      margin-top: 0;
+    }
+
+    .code {
+      margin: 12px 0 0;
+      padding: 14px;
+      overflow-x: auto;
+      color: var(--code-ink);
+      background: var(--code-bg);
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .num {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: #fffaf0;
+      background: var(--green);
+      border-radius: 50%;
+      font-weight: 900;
+    }
+
+    .step-body {
+      padding: 2px 0 16px;
+      border-bottom: 1px solid rgba(255, 248, 234, 0.18);
+    }
+
+    .step:last-child .step-body {
+      border-bottom: 0;
+    }
+
+    .step h3 {
+      margin: 0 0 6px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: #303640;
+    }
+
+    th,
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid rgba(255, 248, 234, 0.18);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: #fff8ea;
+      background: #3b4350;
+      font-size: 13px;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    ul,
+    ol {
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 8px 0;
+      color: #fff2df;
+    }
+
+    .callout {
+      margin-top: 18px;
+      padding: 16px 18px;
+      color: #fff8ea;
+      background: #3b342e;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+    }
+
+    .warning {
+      border-left-color: var(--gold);
+      background: #403726;
+    }
+
+    .source-list a {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .check {
+      display: flex;
+      gap: 10px;
+      padding: 12px 14px;
+      color: #fff2df;
+      background: #303640;
+      border: 1px solid rgba(255, 248, 234, 0.18);
+      border-radius: 8px;
+    }
+
+    .check::before {
+      content: "✓";
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 22px;
+      color: #fffaf0;
+      background: var(--green);
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .footer {
+      max-width: 1180px;
+      margin: 28px auto 0;
+      padding: 26px;
+      color: #fff2df;
+      background: #26292f;
+      border: 1px solid rgba(23, 26, 32, 0.72);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 1fr;
+      gap: 22px;
+    }
+
+    .footer h2,
+    .footer h3 {
+      margin: 0 0 8px;
+      line-height: 1.25;
+    }
+
+    .footer h2 {
+      font-size: 22px;
+    }
+
+    .footer h3 {
+      color: #f4c38d;
+      font-size: 15px;
+    }
+
+    .footer p {
+      margin: 0;
+      color: #eadcc8;
+      font-size: 14px;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 7px;
+    }
+
+    .footer-links a {
+      color: #fff8ea;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus {
+      color: #f4c38d;
+      outline: none;
+    }
+
+    .footer-bottom {
+      margin-top: 22px;
+      padding-top: 16px;
+      color: #cfc4b8;
+      border-top: 1px solid rgba(255, 248, 234, 0.16);
+      font-size: 13px;
+    }
+
+    .mobile-top {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        display: block;
+      }
+
+      .mobile-top {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        color: #fffaf0;
+        background: var(--sidebar);
+      }
+
+      .mobile-top a {
+        color: #f4c38d;
+        text-decoration: none;
+        font-weight: 800;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+        padding: 18px 16px;
+      }
+
+      .brand {
+        display: grid;
+      }
+
+      .mark {
+        width: 52px;
+        height: 52px;
+      }
+
+      .nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .main {
+        padding: 22px 16px 56px;
+      }
+
+      .tool-tabs {
+        top: 50px;
+        grid-template-columns: 1fr;
+      }
+
+      .tab-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero,
+      .cards,
+      .tool-card-grid,
+      .home-tool-grid,
+      .roadmap-grid,
+      .install-grid,
+      .checklist {
+        grid-template-columns: 1fr;
+      }
+
+      .roadmap-step::after {
+        top: auto;
+        right: auto;
+        left: 32px;
+        bottom: -10px;
+        width: 2px;
+        height: 18px;
+      }
+
+      .home-tools-head {
+        display: grid;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        padding: 28px 20px;
+      }
+
+      .status-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .tab-list {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 22px 18px;
+      }
+
+      .step {
+        grid-template-columns: 34px minmax(0, 1fr);
+      }
+
+      .num {
+        width: 34px;
+        height: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-top">
+    <strong>Claude 가이드</strong>
+    <a href="#install">설치로 이동</a>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <button class="logo-lockup" type="button" aria-label="홈 화면으로 이동">
+          <div class="mark">VC</div>
+          <div>
+            <h1><span>Vibe Coding</span><span>Manual</span></h1>
+            <p>Claude와 개발 도구를 연결하는 실전 가이드</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="nav-title">메뉴</div>
+      <nav class="nav" aria-label="페이지 목차">
+        <div class="nav-group" data-topic="manual">
+          <p class="nav-group-title">사용자 매뉴얼</p>
+          <p class="nav-group-note">페이지 사용법과 주요 기능</p>
+          <a href="#manual-start" data-topic="manual"><span class="dot"></span>시작하기</a>
+          <a href="#manual-layout" data-topic="manual" class="sub"><span class="dot"></span>화면 구성</a>
+          <a href="#manual-features" data-topic="manual" class="sub"><span class="dot"></span>주요 기능</a>
+          <a href="#manual-faq" data-topic="manual" class="sub"><span class="dot"></span>자주 묻는 질문</a>
+        </div>
+
+        <div class="nav-group" data-topic="claude">
+          <p class="nav-group-title">Claude 기본</p>
+          <p class="nav-group-note">설치 전 알아둘 핵심 정보</p>
+          <a href="#overview" data-topic="claude"><span class="dot"></span>Claude 한눈에 보기</a>
+          <a href="#accounts" data-topic="claude" class="sub"><span class="dot"></span>계정과 요금제</a>
+          <a href="#install" data-topic="claude" class="sub"><span class="dot"></span>설치 방법</a>
+        </div>
+
+        <div class="nav-group" data-topic="claude">
+          <p class="nav-group-title">Claude Code</p>
+          <p class="nav-group-note">개발 작업을 위한 준비와 실행</p>
+          <a href="#code" data-topic="claude"><span class="dot"></span>Claude Code 설치</a>
+          <a href="#claude-api-key" data-topic="claude" class="sub"><span class="dot"></span>Anthropic API 키 설정</a>
+          <a href="#first-use" data-topic="claude" class="sub"><span class="dot"></span>첫 사용 흐름</a>
+          <a href="#prompts" data-topic="claude" class="sub"><span class="dot"></span>좋은 질문법</a>
+          <a href="#token-saving" data-topic="claude" class="sub"><span class="dot"></span>토큰 절감 방법</a>
+          <a href="#workflows" data-topic="claude" class="sub"><span class="dot"></span>활용 시나리오</a>
+        </div>
+
+        <div class="nav-group" data-topic="claude">
+          <p class="nav-group-title">안전과 참고</p>
+          <p class="nav-group-note">보안, 오류 해결, 공식 링크</p>
+          <a href="#security" data-topic="claude"><span class="dot"></span>보안과 개인정보</a>
+          <a href="#troubleshooting" data-topic="claude" class="sub"><span class="dot"></span>문제 해결</a>
+          <a href="#sources" data-topic="claude" class="sub"><span class="dot"></span>공식 링크</a>
+        </div>
+
+        <div class="nav-group" data-topic="github">
+          <p class="nav-group-title">GitHub</p>
+          <p class="nav-group-note">저장소, 브랜치, PR 중심 협업</p>
+          <a href="#github" data-topic="github"><span class="dot"></span>소개와 사용방법</a>
+          <a href="#github" data-topic="github" class="sub"><span class="dot"></span>저장소와 변경 이력</a>
+          <a href="#github" data-topic="github" class="sub"><span class="dot"></span>브랜치와 Pull Request</a>
+          <a href="#github-actions" data-topic="github" class="sub"><span class="dot"></span>GitHub Actions</a>
+          <a href="#github" data-topic="github" class="sub"><span class="dot"></span>Claude 활용 예시</a>
+        </div>
+
+        <div class="nav-group" data-topic="supabase">
+          <p class="nav-group-title">Supabase</p>
+          <p class="nav-group-note">데이터베이스, 인증, 백엔드 기능</p>
+          <a href="#supabase" data-topic="supabase"><span class="dot"></span>소개와 사용방법</a>
+          <a href="#supabase" data-topic="supabase" class="sub"><span class="dot"></span>테이블과 스키마</a>
+          <a href="#supabase" data-topic="supabase" class="sub"><span class="dot"></span>인증과 RLS 정책</a>
+          <a href="#supabase-storage" data-topic="supabase" class="sub"><span class="dot"></span>스토리지</a>
+          <a href="#supabase-rls" data-topic="supabase" class="sub"><span class="dot"></span>RLS</a>
+          <a href="#supabase-security" data-topic="supabase" class="sub"><span class="dot"></span>보안</a>
+          <a href="#supabase-vector" data-topic="supabase" class="sub"><span class="dot"></span>벡터 DB</a>
+          <a href="#supabase-ai" data-topic="supabase" class="sub"><span class="dot"></span>AI</a>
+          <a href="#supabase" data-topic="supabase" class="sub"><span class="dot"></span>Claude 활용 예시</a>
+        </div>
+
+        <div class="nav-group" data-topic="vercel">
+          <p class="nav-group-title">Vercel</p>
+          <p class="nav-group-note">프론트엔드 배포와 운영 점검</p>
+          <a href="#vercel" data-topic="vercel"><span class="dot"></span>소개와 사용방법</a>
+          <a href="#vercel" data-topic="vercel" class="sub"><span class="dot"></span>GitHub 연동 배포</a>
+          <a href="#vercel" data-topic="vercel" class="sub"><span class="dot"></span>환경변수와 빌드 로그</a>
+          <a href="#vercel" data-topic="vercel" class="sub"><span class="dot"></span>Claude 활용 예시</a>
+        </div>
+
+        <div class="nav-group" data-topic="vscode">
+          <p class="nav-group-title">VS Code</p>
+          <p class="nav-group-note">편집기, 터미널, 확장 프로그램</p>
+          <a href="#vscode" data-topic="vscode"><span class="dot"></span>소개와 사용방법</a>
+          <a href="#vscode" data-topic="vscode" class="sub"><span class="dot"></span>프로젝트 열기</a>
+          <a href="#vscode" data-topic="vscode" class="sub"><span class="dot"></span>터미널과 Git 패널</a>
+          <a href="#vscode" data-topic="vscode" class="sub"><span class="dot"></span>Claude 활용 예시</a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="tool-tabs" aria-label="상단 네비게이션">
+        <div class="tab-list" role="tablist" aria-label="도구별 가이드 전환">
+          <button class="tab-button" type="button" role="tab" aria-selected="true" data-tab="manual">사용자 매뉴얼</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="claude">Claude</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="github">GitHub</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="supabase">Supabase</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="vercel">Vercel</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="vscode">VS Code</button>
+        </div>
+        <button class="account-button" type="button" aria-label="계정 메뉴">
+          <span class="account-dot">A</span>
+          <span>계정</span>
+        </button>
+      </div>
+
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="kicker">2026년 6월 기준 · 공식 문서 확인</div>
+          <h2>완벽 매뉴얼</h2>
+          <p>설치부터 배포까지 한 번에</p>
+        </div>
+        <div class="quick-panel" aria-label="빠른 시작 요약">
+          <div class="terminal">
+            <div class="terminal-bar"><span></span><span></span><span></span></div>
+            <pre>$ claude
+> 로그인
+> 프로젝트 열기
+> "이 코드 구조를 설명해줘"
+> "테스트를 실행하고 실패 원인을 찾아줘"</pre>
+          </div>
+          <div class="status-grid">
+            <div class="status">
+              <strong>일반 사용</strong>
+              <span>claude.ai 또는 앱 설치</span>
+            </div>
+            <div class="status">
+              <strong>개발 작업</strong>
+              <span>Claude Code 설치</span>
+            </div>
+            <div class="status">
+              <strong>동기화</strong>
+              <span>웹·앱 대화 연동</span>
+            </div>
+            <div class="status">
+              <strong>검증</strong>
+              <span>공식 다운로드만 사용</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="home-tools" aria-labelledby="home-tools-title">
+        <div class="home-tools-head">
+          <div>
+            <span class="badge">홈 화면</span>
+            <h2 id="home-tools-title">도구별 빠른 소개</h2>
+          </div>
+          <p>각 카드를 누르면 해당 도구 탭으로 전환됩니다. Claude와 함께 개발 흐름을 구성할 때 어떤 역할을 맡는지 먼저 확인하세요.</p>
+        </div>
+        <div class="home-tool-grid">
+          <button class="home-tool-card" type="button" data-jump-tab="claude" data-brand="claude">
+            <div class="tool-icon">CL</div>
+            <strong>Claude</strong>
+            <span>질문, 문서 작성, 코드 설명, Claude Code 기반 개발 보조까지 담당하는 AI 작업 파트너입니다.</span>
+          </button>
+          <button class="home-tool-card" type="button" data-jump-tab="github" data-brand="github">
+            <div class="tool-icon">GH</div>
+            <strong>GitHub</strong>
+            <span>코드 저장소, 브랜치, Pull Request, 이슈 관리로 협업과 변경 이력을 관리합니다.</span>
+          </button>
+          <button class="home-tool-card" type="button" data-jump-tab="supabase" data-brand="supabase">
+            <div class="tool-icon">DB</div>
+            <strong>Supabase</strong>
+            <span>PostgreSQL, 인증, 스토리지, 실시간 기능을 제공해 앱의 백엔드 역할을 합니다.</span>
+          </button>
+          <button class="home-tool-card" type="button" data-jump-tab="vercel" data-brand="vercel">
+            <div class="tool-icon">DP</div>
+            <strong>Vercel</strong>
+            <span>GitHub와 연결해 웹앱을 자동 배포하고 미리보기 URL, 빌드 로그, 도메인을 관리합니다.</span>
+          </button>
+          <button class="home-tool-card" type="button" data-jump-tab="vscode" data-brand="vscode">
+            <div class="tool-icon">VS</div>
+            <strong>VS Code</strong>
+            <span>프로젝트 파일 편집, 터미널 실행, Git 확인, 확장 프로그램 기반 개발 환경을 제공합니다.</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="setup-roadmap" aria-labelledby="setup-roadmap-title">
+        <div class="home-tools-head">
+          <div>
+            <span class="badge">로드맵</span>
+            <h2 id="setup-roadmap-title">추천 설치 순서</h2>
+          </div>
+          <p>처음 환경을 만드는 경우 아래 순서대로 진행하면 계정, 코드 작성, 저장소, AI 보조, 백엔드, 배포 흐름이 자연스럽게 이어집니다.</p>
+        </div>
+        <div class="roadmap-grid">
+          <article class="roadmap-step">
+            <div class="roadmap-top">
+              <div class="roadmap-num">1</div>
+              <button class="copy-step" type="button" data-copy="1. 계정 준비 - Claude, GitHub, Supabase, Vercel 계정을 만들고 로그인 가능한지 확인합니다.">복사</button>
+            </div>
+            <h3>계정 준비</h3>
+            <p><strong>Claude, GitHub, Supabase, Vercel</strong> 계정을 만들고 로그인 가능한지 확인합니다.</p>
+          </article>
+          <article class="roadmap-step">
+            <div class="roadmap-top">
+              <div class="roadmap-num">2</div>
+              <button class="copy-step" type="button" data-copy="2. VS Code 설치 - 프로젝트 폴더를 열 편집기를 준비하고 내장 터미널, Git 패널, 필요한 확장을 확인합니다.">복사</button>
+            </div>
+            <h3>VS Code 설치</h3>
+            <p>프로젝트 폴더를 열 편집기를 준비하고 내장 터미널, Git 패널, 필요한 확장을 확인합니다.</p>
+          </article>
+          <article class="roadmap-step">
+            <div class="roadmap-top">
+              <div class="roadmap-num">3</div>
+              <button class="copy-step" type="button" data-copy="3. GitHub 연결 - 저장소를 만들고 로컬 프로젝트를 연결한 뒤, 기본 브랜치와 커밋 흐름을 정리합니다.">복사</button>
+            </div>
+            <h3>GitHub 연결</h3>
+            <p>저장소를 만들고 로컬 프로젝트를 연결한 뒤, 기본 브랜치와 커밋 흐름을 정리합니다.</p>
+          </article>
+          <article class="roadmap-step">
+            <div class="roadmap-top">
+              <div class="roadmap-num">4</div>
+              <button class="copy-step" type="button" data-copy="4. Claude Code 설치 - 터미널에서 Claude Code를 설치하고 프로젝트 구조 설명, 오류 분석, 수정 제안을 요청합니다.">복사</button>
+            </div>
+            <h3>Claude Code 설치</h3>
+            <p>터미널에서 Claude Code를 설치하고 프로젝트 구조 설명, 오류 분석, 수정 제안을 요청합니다.</p>
+          </article>
+          <article class="roadmap-step">
+            <div class="roadmap-top">
+              <div class="roadmap-num">5</div>
+              <button class="copy-step" type="button" data-copy="5. Supabase 구성 - 데이터베이스, 인증, RLS 정책, 환경변수를 준비해 앱의 백엔드 기반을 만듭니다.">복사</button>
+            </div>
+            <h3>Supabase 구성</h3>
+            <p>데이터베이스, 인증, RLS 정책, 환경변수를 준비해 앱의 백엔드 기반을 만듭니다.</p>
+          </article>
+          <article class="roadmap-step">
+            <div class="roadmap-top">
+              <div class="roadmap-num">6</div>
+              <button class="copy-step" type="button" data-copy="6. Vercel 배포 - GitHub 저장소를 Vercel에 연결하고 환경변수, 빌드 로그, 배포 URL을 확인합니다.">복사</button>
+            </div>
+            <h3>Vercel 배포</h3>
+            <p>GitHub 저장소를 Vercel에 연결하고 환경변수, 빌드 로그, 배포 URL을 확인합니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="content">
+        <section id="manual-start" data-topic="manual">
+          <span class="badge">사용자 매뉴얼</span>
+          <h2>시작하기</h2>
+          <p class="lead">Vibe Coding Manual은 Claude와 주요 개발 도구를 연결해 아이디어 작성, 코드 관리, 백엔드 구성, 배포까지 이어지는 작업 흐름을 익히도록 만든 실전형 가이드입니다.</p>
+          <div class="tool-card-grid">
+            <article class="tool-card">
+              <div class="tool-icon">VC</div>
+              <h3>Vibe Coding Manual 소개</h3>
+              <p>Claude, GitHub, Supabase, Vercel, VS Code를 하나의 개발 흐름으로 묶어 초보자도 설치부터 배포까지 따라갈 수 있게 정리했습니다.</p>
+            </article>
+            <article class="tool-card">
+              <div class="tool-icon">UI</div>
+              <h3>사용 방법</h3>
+              <p>상단 탭으로 도구를 전환하고, 왼쪽 사이드바로 세부 항목을 이동합니다. 홈 카드와 로드맵의 복사 버튼을 함께 활용하세요.</p>
+            </article>
+            <article class="tool-card">
+              <div class="tool-icon">GO</div>
+              <h3>학습 목표</h3>
+              <p>각 도구를 따로 외우는 대신, 프로젝트를 만들고 저장하고 자동화하고 배포하는 전체 과정을 손에 익히는 것이 목표입니다.</p>
+            </article>
+          </div>
+
+          <h3>권장 학습 순서</h3>
+          <div class="timeline">
+            <div class="step">
+              <div class="num">1</div>
+              <div class="step-body">
+                <h3>전체 흐름 파악</h3>
+                <p>홈 화면의 도구 소개 카드와 설치 로드맵을 먼저 읽어 각 도구가 어떤 역할을 맡는지 이해합니다.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <div class="step-body">
+                <h3>Claude 사용법 익히기</h3>
+                <p>Claude 탭에서 설치, Claude Code, 좋은 질문법, 예시 프롬프트를 확인합니다.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <div class="step-body">
+                <h3>개발 작업대 준비</h3>
+                <p>VS Code와 GitHub 탭을 보며 편집기, 저장소, 브랜치, Pull Request 흐름을 익힙니다.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">4</div>
+              <div class="step-body">
+                <h3>백엔드와 배포 연결</h3>
+                <p>Supabase에서 데이터와 인증을 구성하고, Vercel에서 GitHub 저장소를 연결해 배포 과정을 확인합니다.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="manual-layout" data-topic="manual">
+          <span class="badge">화면 안내</span>
+          <h2>화면 구성</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>영역</th>
+                  <th>역할</th>
+                  <th>사용 팁</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>왼쪽 사이드바</td>
+                  <td>현재 선택한 탭의 하위 메뉴를 카테고리별로 보여줍니다.</td>
+                  <td>긴 페이지를 읽을 때 원하는 항목으로 빠르게 이동합니다.</td>
+                </tr>
+                <tr>
+                  <td>상단 네비게이션</td>
+                  <td>사용자 매뉴얼과 각 도구별 상세 페이지를 전환합니다.</td>
+                  <td>도구별로 설명이 분리되어 있어 필요한 부분만 집중해서 볼 수 있습니다.</td>
+                </tr>
+                <tr>
+                  <td>홈 화면 카드</td>
+                  <td>각 도구의 역할을 간단히 소개하고 해당 탭으로 이동합니다.</td>
+                  <td>처음 보는 도구는 카드 설명을 먼저 읽고 들어가면 이해가 쉽습니다.</td>
+                </tr>
+                <tr>
+                  <td>설치 로드맵</td>
+                  <td>계정 준비부터 배포까지 추천 순서를 단계별로 보여줍니다.</td>
+                  <td>각 단계 옆 복사 버튼으로 체크리스트 문구를 바로 복사할 수 있습니다.</td>
+                </tr>
+                <tr>
+                  <td>본문 섹션</td>
+                  <td>소개, 설치, 사용법, 주의사항, 예시 프롬프트를 자세히 설명합니다.</td>
+                  <td>강조된 제목과 카드, 표를 기준으로 필요한 정보를 빠르게 찾습니다.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="manual-features" data-topic="manual">
+          <span class="badge">기능 요약</span>
+          <h2>주요 기능</h2>
+          <div class="cards">
+            <article class="card">
+              <h3>도구별 탭 전환</h3>
+              <p>상단 버튼으로 Claude, GitHub, Supabase, Vercel, VS Code 설명을 독립적으로 볼 수 있습니다.</p>
+            </article>
+            <article class="card">
+              <h3>카테고리형 사이드바</h3>
+              <p>선택한 탭에 맞춰 왼쪽 메뉴가 바뀌며, 관련 항목만 깔끔하게 보여줍니다.</p>
+            </article>
+            <article class="card">
+              <h3>로드맵 복사</h3>
+              <p>설치 순서의 각 항목을 복사해 개인 체크리스트나 작업 요청 문장으로 사용할 수 있습니다.</p>
+            </article>
+            <article class="card">
+              <h3>예시 프롬프트</h3>
+              <p>Claude에게 바로 입력할 수 있는 질문 예시를 제공해 처음 사용하는 부담을 줄입니다.</p>
+            </article>
+            <article class="card">
+              <h3>공식 링크 모음</h3>
+              <p>Claude, GitHub, Supabase, Vercel, VS Code의 공식 문서와 다운로드 링크를 한곳에 모았습니다.</p>
+            </article>
+            <article class="card">
+              <h3>단일 파일</h3>
+              <p>인터넷 서버 없이도 `index.html` 파일 하나를 브라우저에서 열어 사용할 수 있습니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="manual-faq" data-topic="manual">
+          <span class="badge">FAQ</span>
+          <h2>자주 묻는 질문</h2>
+          <div class="install-grid">
+            <article class="install-card">
+              <h3>처음에는 어떤 탭부터 보면 되나요?</h3>
+              <p>`사용자 매뉴얼`에서 화면 구성을 확인한 뒤, 홈 화면의 설치 로드맵 순서대로 보면 됩니다.</p>
+            </article>
+            <article class="install-card">
+              <h3>설치 순서를 꼭 그대로 따라야 하나요?</h3>
+              <p>필수는 아니지만 처음 환경을 만드는 경우 `계정 준비 → VS Code → GitHub → Claude Code → Supabase → Vercel` 순서가 가장 자연스럽습니다.</p>
+            </article>
+            <article class="install-card">
+              <h3>복사 버튼은 무엇을 복사하나요?</h3>
+              <p>로드맵 단계의 제목과 설명을 한 문장으로 복사합니다. 개인 메모나 작업 체크리스트에 붙여 넣기 좋습니다.</p>
+            </article>
+            <article class="install-card">
+              <h3>파일을 어디에서 열면 되나요?</h3>
+              <p>다운로드 폴더의 `index.html`을 더블클릭하거나 브라우저로 열면 됩니다. 별도 서버 실행은 필요 없습니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="overview" data-topic="claude">
+          <span class="badge">기본 이해</span>
+          <h2>Claude 한눈에 보기</h2>
+          <p class="lead">Claude는 Anthropic이 제공하는 AI 어시스턴트입니다. 문서 작성, 요약, 번역, 아이디어 정리, 코드 분석, 파일 기반 작업, 업무 자동화 보조에 사용할 수 있습니다.</p>
+          <div class="tool-card-grid">
+            <article class="tool-card">
+              <div class="tool-icon">CL</div>
+              <h3>AI 업무 파트너</h3>
+              <p><strong>문서, 코드, 아이디어</strong>를 대화형으로 다루며 초안 작성부터 검토까지 함께 진행합니다.</p>
+            </article>
+            <article class="tool-card">
+              <div class="tool-icon">CC</div>
+              <h3>개발 보조</h3>
+              <p>Claude Code를 사용하면 프로젝트 파일을 읽고 수정하며 테스트와 문제 해결 흐름을 도울 수 있습니다.</p>
+            </article>
+            <article class="tool-card">
+              <div class="tool-icon">QA</div>
+              <h3>질문 품질</h3>
+              <p>목표, 맥락, 출력 형식을 함께 주면 더 정확하고 바로 쓸 수 있는 답변을 얻기 쉽습니다.</p>
+            </article>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <h3>웹 Claude</h3>
+              <p>설치 없이 <strong>claude.ai</strong>에서 로그인해 바로 사용합니다. 가장 빠른 시작점이며 대부분의 일반 작업에 적합합니다.</p>
+            </article>
+            <article class="card">
+              <h3>데스크톱 앱</h3>
+              <p>macOS와 Windows에서 Claude를 항상 열어둘 수 있고, 파일·스크린샷·로컬 도구와 함께 쓰기 편합니다.</p>
+            </article>
+            <article class="card">
+              <h3>Claude Code</h3>
+              <p>터미널, IDE, 웹 등에서 코드베이스를 읽고 수정하고 테스트하는 개발자용 에이전트형 도구입니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="accounts" data-topic="claude">
+          <span class="badge">준비물</span>
+          <h2>계정과 요금제 선택</h2>
+          <p>일반 Claude 앱은 무료 계정으로도 시작할 수 있습니다. 다만 사용량, 모델, 고급 기능, 팀 기능은 요금제에 따라 달라집니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>목적</th>
+                  <th>추천 시작점</th>
+                  <th>확인할 점</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>가벼운 질문, 요약, 글쓰기</td>
+                  <td>Free 또는 Pro</td>
+                  <td>파일 업로드와 사용량 제한을 확인하세요.</td>
+                </tr>
+                <tr>
+                  <td>업무 문서, 리서치, 긴 대화</td>
+                  <td>Pro 또는 Max</td>
+                  <td>긴 컨텍스트와 더 높은 사용량이 필요한지 판단하세요.</td>
+                </tr>
+                <tr>
+                  <td>팀 협업과 조직 관리</td>
+                  <td>Team 또는 Enterprise</td>
+                  <td>관리자 설정, 보안 정책, 결제 관리가 중요합니다.</td>
+                </tr>
+                <tr>
+                  <td>개발 자동화와 코드 수정</td>
+                  <td>Pro, Max, Team, Enterprise 또는 Console</td>
+                  <td>Claude Code는 별도 접근 조건이 있으므로 계정 유형을 확인하세요.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            Claude Code는 무료 Claude.ai 플랜만으로는 사용할 수 없습니다. 공식 문서 기준으로 Pro, Max, Team, Enterprise, Console 계정 또는 지원되는 클라우드 제공자 접근 권한이 필요합니다.
+          </div>
+        </section>
+
+        <section id="install" data-topic="claude">
+          <span class="badge">앱 설치</span>
+          <h2>Claude 설치 방법</h2>
+          <p class="lead">일반 사용자는 웹에서 먼저 시작한 뒤, 자주 쓰는 기기에 앱을 설치하는 흐름이 가장 간단합니다.</p>
+          <div class="install-grid">
+            <article class="install-card">
+              <h3>웹에서 바로 사용</h3>
+              <p>브라우저에서 <strong>claude.ai</strong>에 접속하고 계정을 만들거나 로그인합니다. 설치가 필요 없고 대화, 프로젝트, 파일 업로드를 바로 사용할 수 있습니다.</p>
+              <div class="code">https://claude.ai</div>
+            </article>
+            <article class="install-card">
+              <h3>macOS 데스크톱 앱</h3>
+              <p>공식 다운로드 페이지에서 macOS 앱을 내려받아 설치합니다. 메뉴바 또는 단축 접근으로 다른 앱을 쓰는 중에도 Claude를 빠르게 열 수 있습니다.</p>
+              <div class="code">https://claude.com/download</div>
+            </article>
+            <article class="install-card">
+              <h3>Windows 데스크톱 앱</h3>
+              <p>공식 다운로드 페이지에서 Windows 또는 Windows arm64 버전을 선택합니다. 회사 PC라면 설치 권한과 보안 정책을 먼저 확인하세요.</p>
+              <div class="code">https://claude.com/download</div>
+            </article>
+            <article class="install-card">
+              <h3>iOS · Android 앱</h3>
+              <p>App Store 또는 Google Play에서 Claude를 설치합니다. 이동 중 메모, 음성 대화, 이미지 공유, 대화 이어하기에 편리합니다.</p>
+              <div class="code">App Store / Google Play에서 "Claude" 검색</div>
+            </article>
+          </div>
+          <div class="callout warning">
+            다운로드는 반드시 공식 페이지, App Store, Google Play를 사용하세요. Claude를 사칭한 설치 파일은 보안 위험이 있습니다.
+          </div>
+        </section>
+
+        <section id="code" data-topic="claude">
+          <span class="badge">개발자용</span>
+          <h2>Claude Code 설치</h2>
+          <p class="lead">Claude Code는 프로젝트 폴더 안에서 대화하듯 코드를 탐색하고, 변경안을 만들고, 테스트를 실행하는 도구입니다.</p>
+          <h3>시스템 요구사항</h3>
+          <ul>
+            <li>macOS 13.0 이상, Windows 10 1809 이상 또는 Windows Server 2019 이상, Ubuntu 20.04 이상, Debian 10 이상, Alpine Linux 3.19 이상</li>
+            <li>메모리 4GB 이상, x64 또는 ARM64 프로세서</li>
+            <li>인터넷 연결, Bash·Zsh·PowerShell·CMD 중 하나</li>
+          </ul>
+
+          <h3>추천 설치 명령</h3>
+          <div class="install-grid">
+            <article class="install-card">
+              <h3>macOS · Linux · WSL</h3>
+              <div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+            </article>
+            <article class="install-card">
+              <h3>Windows PowerShell</h3>
+              <div class="code">irm https://claude.ai/install.ps1 | iex</div>
+            </article>
+            <article class="install-card">
+              <h3>Windows CMD</h3>
+              <div class="code">curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</div>
+            </article>
+            <article class="install-card">
+              <h3>Homebrew</h3>
+              <div class="code">brew install --cask claude-code</div>
+            </article>
+            <article class="install-card">
+              <h3>WinGet</h3>
+              <div class="code">winget install Anthropic.ClaudeCode</div>
+            </article>
+            <article class="install-card">
+              <h3>npm</h3>
+              <p>Node.js 18 이상이 필요합니다.</p>
+              <div class="code">npm install -g @anthropic-ai/claude-code</div>
+            </article>
+          </div>
+
+          <h3>설치 확인과 로그인</h3>
+          <div class="code">claude --version
+claude doctor
+claude</div>
+          <p><code>claude</code>를 실행하면 브라우저 로그인 안내가 표시됩니다. 로그인 후에는 프로젝트 폴더에서 Claude Code 세션을 시작할 수 있습니다.</p>
+        </section>
+
+        <section id="claude-api-key" data-topic="claude">
+          <span class="badge">API 설정</span>
+          <h2>Anthropic API 키 설정</h2>
+          <p class="lead">Claude API를 코드에서 사용하려면 Anthropic Console에서 API 키를 만들고, 로컬 환경변수로 안전하게 설정하는 방식이 일반적입니다. 키는 비밀번호처럼 취급하고 공개 저장소나 브라우저 코드에 넣지 마세요.</p>
+          <div class="install-grid">
+            <article class="install-card">
+              <h3>기본 흐름</h3>
+              <ol>
+                <li>Anthropic Console에 로그인합니다.</li>
+                <li>API Keys 메뉴에서 새 키를 생성합니다.</li>
+                <li>로컬 개발 환경에서는 <code>ANTHROPIC_API_KEY</code> 환경변수로 저장합니다.</li>
+                <li>서버, Vercel, CI 환경에서는 각 플랫폼의 환경변수/Secret 관리 기능에 등록합니다.</li>
+              </ol>
+            </article>
+            <article class="install-card">
+              <h3>로컬 설정 예시</h3>
+              <div class="code">export ANTHROPIC_API_KEY="sk-ant-..."
+
+# macOS / Linux에서 셸 설정 파일에 저장할 때
+echo 'export ANTHROPIC_API_KEY="sk-ant-..."' >> ~/.zshrc</div>
+            </article>
+          </div>
+          <div class="callout warning">
+            API 키를 GitHub에 커밋하지 마세요. 실수로 노출했다면 즉시 키를 폐기하고 새 키로 교체한 뒤, 저장소 기록과 배포 환경을 점검하세요.
+          </div>
+        </section>
+
+        <section id="first-use" data-topic="claude">
+          <span class="badge">첫 실행</span>
+          <h2>처음 사용하는 흐름</h2>
+          <div class="timeline">
+            <div class="step">
+              <div class="num">1</div>
+              <div class="step-body">
+                <h3>목적을 정합니다</h3>
+                <p>글쓰기, 문서 요약, 코드 수정, 자료 조사처럼 원하는 작업을 한 문장으로 정리합니다.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <div class="step-body">
+                <h3>필요한 맥락을 제공합니다</h3>
+                <p>파일, 텍스트, 스크린샷, 링크, 코드 조각을 함께 주면 답변 품질이 크게 올라갑니다.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <div class="step-body">
+                <h3>결과 형식을 지정합니다</h3>
+                <p>표, 체크리스트, 이메일 초안, 실행 계획, 코드 패치처럼 원하는 출력 모양을 말합니다.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">4</div>
+              <div class="step-body">
+                <h3>검토와 반복을 합니다</h3>
+                <p>첫 답변이 완성본이라고 생각하기보다 “더 짧게”, “근거 추가”, “초보자용으로”처럼 다듬어 요청하세요.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="prompts" data-topic="claude">
+          <span class="badge">프롬프트</span>
+          <h2>좋은 질문을 만드는 법</h2>
+          <p>Claude는 맥락, 목표, 제약, 출력 형식을 함께 받을 때 훨씬 안정적으로 답합니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>요소</th>
+                  <th>예시</th>
+                  <th>효과</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>역할</td>
+                  <td>“너는 경력 10년차 제품 매니저야.”</td>
+                  <td>관점과 판단 기준이 선명해집니다.</td>
+                </tr>
+                <tr>
+                  <td>목표</td>
+                  <td>“이 제안서를 임원 보고용 1페이지로 줄여줘.”</td>
+                  <td>답변의 방향이 흔들리지 않습니다.</td>
+                </tr>
+                <tr>
+                  <td>제약</td>
+                  <td>“전문 용어는 줄이고, 700자 안으로 작성해줘.”</td>
+                  <td>바로 쓸 수 있는 결과물이 나옵니다.</td>
+                </tr>
+                <tr>
+                  <td>형식</td>
+                  <td>“표로 정리하고 마지막에 추천안을 하나만 골라줘.”</td>
+                  <td>비교와 의사결정이 쉬워집니다.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="code">나쁜 예: 이거 봐줘
+
+좋은 예:
+아래 회의록을 바탕으로 실행 항목을 뽑아줘.
+담당자, 마감일, 의존성, 확인 질문을 표로 정리하고,
+불명확한 항목은 "확인 필요"라고 표시해줘.</div>
+        </section>
+
+        <section id="token-saving" data-topic="claude">
+          <span class="badge">비용 최적화</span>
+          <h2>토큰 절감 방법</h2>
+          <p class="lead">Claude를 오래 쓰거나 API로 반복 작업을 할 때는 입력 맥락을 줄이고, 반복되는 지시문을 재사용하고, 필요한 출력 형식을 명확히 하는 것만으로도 토큰과 비용을 줄일 수 있습니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>방법</th>
+                  <th>언제 효과적인가</th>
+                  <th>예시</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>불필요한 맥락 줄이기</td>
+                  <td>긴 문서나 코드 전체를 매번 붙여 넣을 때</td>
+                  <td>관련 파일, 오류 로그, 변경 범위만 전달합니다.</td>
+                </tr>
+                <tr>
+                  <td>출력 형식 지정</td>
+                  <td>응답이 길고 산만해질 때</td>
+                  <td>“표 5행 이내”, “수정안만”, “체크리스트로”처럼 제한합니다.</td>
+                </tr>
+                <tr>
+                  <td>반복 지시문 고정</td>
+                  <td>같은 규칙으로 여러 요청을 처리할 때</td>
+                  <td>프로젝트 규칙, 말투, 금지사항을 별도 지침으로 정리합니다.</td>
+                </tr>
+                <tr>
+                  <td>Prompt caching 사용</td>
+                  <td>API에서 긴 시스템 프롬프트, 예시, 배경정보를 반복할 때</td>
+                  <td>Anthropic의 prompt caching은 반복되는 프롬프트 prefix를 재사용해 처리 시간과 비용을 줄이는 데 도움을 줍니다.</td>
+                </tr>
+                <tr>
+                  <td>작업을 단계별로 나누기</td>
+                  <td>한 번에 너무 큰 요청을 할 때</td>
+                  <td>분석 → 계획 → 수정 → 검토 순서로 나누면 불필요한 재생성을 줄일 수 있습니다.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            토큰 절감의 핵심은 “짧게 말하기”가 아니라 “필요한 정보만 안정적으로 제공하기”입니다. 너무 적은 맥락은 오히려 재질문을 늘려 총 사용량을 키울 수 있습니다.
+          </div>
+        </section>
+
+        <section id="workflows" data-topic="claude">
+          <span class="badge">활용</span>
+          <h2>자주 쓰는 활용 시나리오</h2>
+          <div class="cards">
+            <article class="card">
+              <h3>문서 작업</h3>
+              <ul>
+                <li>긴 문서 요약</li>
+                <li>회의록에서 할 일 추출</li>
+                <li>이메일과 보고서 초안 작성</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>학습과 리서치</h3>
+              <ul>
+                <li>어려운 개념을 단계별로 설명</li>
+                <li>자료 비교표 작성</li>
+                <li>학습 계획과 퀴즈 생성</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>개발</h3>
+              <ul>
+                <li>코드 구조 설명</li>
+                <li>버그 원인 추적</li>
+                <li>테스트 추가와 리팩터링</li>
+              </ul>
+            </article>
+          </div>
+
+          <h3>Claude Code에서 바로 써볼 만한 요청</h3>
+          <div class="code">이 프로젝트 구조를 먼저 설명해줘. 중요한 파일과 실행 방법을 알려줘.
+
+최근 실패하는 테스트를 찾아서 원인을 설명하고, 수정 계획을 제안해줘.
+
+로그인 화면의 모바일 레이아웃 문제를 고쳐줘. 변경 후 확인 방법도 알려줘.
+
+이 변경사항을 커밋하기 전에 위험한 부분과 빠진 테스트가 있는지 검토해줘.</div>
+        </section>
+
+        <section id="github" data-topic="github">
+          <span class="badge">협업과 버전관리</span>
+          <h2>GitHub 소개와 사용방법</h2>
+          <p class="lead">GitHub는 Git을 기반으로 코드를 저장, 공유, 검토하고 여러 사람이 함께 작업할 수 있게 해주는 클라우드 개발 플랫폼입니다. 저장소, 브랜치, 커밋, Pull Request, Issues, Actions를 함께 사용하면 아이디어에서 배포까지의 작업 흐름을 한곳에서 관리할 수 있습니다.</p>
+          <div class="tool-card-grid">
+            <article class="tool-card">
+              <div class="tool-icon">GH</div>
+              <h3>Repository</h3>
+              <p><strong>저장소</strong>는 코드, 파일, 각 파일의 변경 이력, 협업 대화를 담는 GitHub의 기본 작업 공간입니다.</p>
+            </article>
+            <article class="tool-card">
+              <div class="tool-icon">PR</div>
+              <h3>GitHub Flow</h3>
+              <p>새 브랜치에서 변경하고 커밋한 뒤 Pull Request로 토론, 리뷰, 자동 검사를 거쳐 기본 브랜치에 병합합니다.</p>
+            </article>
+            <article class="tool-card">
+              <div class="tool-icon">CI</div>
+              <h3>Issues와 Actions</h3>
+              <p>Issues로 버그와 작업을 추적하고, Actions로 빌드, 테스트, 배포 같은 반복 절차를 워크플로로 자동화합니다.</p>
+            </article>
+          </div>
+
+          <div class="install-grid">
+            <article class="install-card">
+              <h3>GitHub 핵심 개념</h3>
+              <ul>
+                <li><strong>Repository</strong>: 코드, 파일, 변경 이력, 협업 논의를 보관하는 기본 단위입니다. 공개 또는 비공개로 만들 수 있습니다.</li>
+                <li><strong>Branch</strong>: 기본 브랜치에 영향을 주지 않고 기능, 수정, 실험을 진행하는 병렬 작업 공간입니다.</li>
+                <li><strong>Commit</strong>: 특정 변경 묶음을 기록하는 단위입니다. 설명적인 커밋 메시지는 변경 이유를 추적하는 데 중요합니다.</li>
+                <li><strong>Pull Request</strong>: 한 브랜치의 변경을 다른 브랜치에 병합해 달라고 요청하고, 설명, 토론, 리뷰, 자동 검사 결과를 모아 보는 공간입니다.</li>
+                <li><strong>Issues</strong>: 버그, 기능 요청, 아이디어, 해야 할 일을 만들고 라벨, 마일스톤, 담당자, 하위 이슈로 추적합니다.</li>
+                <li><strong>Actions</strong>: 저장소 이벤트를 트리거로 빌드, 테스트, 배포, 라벨링 같은 작업을 자동 실행하는 CI/CD 기능입니다.</li>
+              </ul>
+            </article>
+            <article class="install-card">
+              <h3>GitHub Flow 사용 순서</h3>
+              <ol>
+                <li>GitHub 계정과 저장소를 준비합니다.</li>
+                <li>작업 목적이 드러나는 짧고 설명적인 브랜치를 만듭니다.</li>
+                <li>브랜치에서 파일을 수정하고, 독립적으로 이해되는 단위로 커밋합니다.</li>
+                <li>변경 내용을 원격 저장소에 push해 백업하고 동료가 볼 수 있게 합니다.</li>
+                <li>Pull Request를 열어 변경 의도, 테스트 결과, 확인이 필요한 부분을 적습니다.</li>
+                <li>Conversation, Commits, Checks, Files changed 탭에서 논의, 변경 이력, 자동 검사, diff를 확인합니다.</li>
+                <li>리뷰와 검사 결과가 준비되면 기본 브랜치에 병합합니다.</li>
+              </ol>
+            </article>
+          </div>
+
+          <h3>Issues, Projects, Actions를 함께 쓰는 방식</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>기능</th>
+                  <th>언제 쓰나</th>
+                  <th>실무 팁</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Issues</td>
+                  <td>버그 리포트, 기능 요청, 아이디어, 작업 메모를 추적할 때</td>
+                  <td>라벨, 담당자, 마일스톤, 하위 이슈, 의존성을 붙이면 작업 우선순위가 선명해집니다.</td>
+                </tr>
+                <tr>
+                  <td>Projects</td>
+                  <td>여러 Issues와 Pull Requests를 보드나 표 형태로 계획하고 추적할 때</td>
+                  <td>상태, 담당자, 우선순위 필드를 만들어 팀의 진행 상황을 한눈에 봅니다.</td>
+                </tr>
+                <tr>
+                  <td>Pull Requests</td>
+                  <td>코드 변경을 설명하고 리뷰, 테스트, 병합 준비 상태를 확인할 때</td>
+                  <td>초기 피드백이 필요하면 draft PR로 열고, 준비되면 review 요청으로 전환합니다.</td>
+                </tr>
+                <tr>
+                  <td>Actions</td>
+                  <td>push, PR 생성, issue 생성 같은 이벤트에 맞춰 자동 작업을 실행할 때</td>
+                  <td><code>.github/workflows</code> 폴더의 YAML 워크플로로 빌드, 테스트, 배포를 자동화합니다.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Claude와 함께 쓰는 방법</h3>
+          <div class="code">이 저장소의 구조와 주요 기능을 설명해줘.
+
+현재 변경사항을 검토하고 PR 설명 초안을 작성해줘.
+
+이슈 #12를 해결하려면 어떤 파일을 봐야 하는지 찾아줘.
+
+GitHub Flow 기준으로 지금 변경사항이 브랜치, 커밋, PR 설명에 적절히 나뉘어 있는지 확인해줘.
+
+Actions 실패 로그를 보고 어떤 job과 step에서 실패했는지, 수정 순서를 알려줘.
+
+커밋 전에 위험한 변경, 빠진 테스트, 문서 업데이트 필요 여부를 확인해줘.</div>
+          <div class="callout">
+            GitHub 공식 문서 기준으로 공개 저장소는 인터넷의 모든 사람이 접근할 수 있고, 비공개 저장소는 명시적으로 접근 권한을 받은 사람만 볼 수 있습니다. 공개 저장소에는 비밀값, 내부 설정, 취약점 단서가 들어가지 않도록 주의하고, 필요한 경우 Dependabot, secret scanning, push protection, code scanning 같은 보안 기능을 검토하세요.
+          </div>
+        </section>
+
+        <section id="github-actions" data-topic="github">
+          <span class="badge">CI/CD 자동화</span>
+          <h2>GitHub Actions</h2>
+          <p class="lead">GitHub Actions는 저장소에서 발생하는 이벤트를 기준으로 빌드, 테스트, 배포, 라벨링 같은 작업을 자동 실행하는 CI/CD 플랫폼입니다. 워크플로는 저장소의 <code>.github/workflows</code> 폴더에 YAML 파일로 정의합니다.</p>
+          <div class="install-grid">
+            <article class="install-card">
+              <h3>핵심 구성 요소</h3>
+              <ul>
+                <li><strong>Workflow</strong>: 하나 이상의 job을 실행하는 자동화 프로세스입니다.</li>
+                <li><strong>Event</strong>: push, pull request, issue 생성, 예약 실행처럼 workflow를 시작하는 조건입니다.</li>
+                <li><strong>Job</strong>: 같은 runner에서 실행되는 step 묶음입니다. 여러 job은 병렬 또는 순차 실행할 수 있습니다.</li>
+                <li><strong>Step</strong>: 셸 명령이나 재사용 가능한 action을 실행하는 단위입니다.</li>
+                <li><strong>Runner</strong>: workflow를 실제로 실행하는 Linux, Windows, macOS 가상 머신 또는 자체 호스팅 서버입니다.</li>
+              </ul>
+            </article>
+            <article class="install-card">
+              <h3>사용 예시</h3>
+              <div class="code">name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm test</div>
+            </article>
+          </div>
+          <div class="callout">
+            Actions에는 secrets와 환경변수를 사용할 수 있습니다. API 키, 배포 토큰, 서비스 역할 키는 코드에 직접 쓰지 말고 GitHub Secrets 또는 배포 플랫폼의 Secret 관리 기능에 저장하세요.
+          </div>
+        </section>
+
+        <section id="vscode" data-topic="vscode">
+          <span class="badge">코드 편집기</span>
+          <h2>VS Code 소개와 사용방법</h2>
+          <p class="lead">Visual Studio Code는 가볍고 확장성이 높은 코드 편집기입니다. Claude Code는 터미널뿐 아니라 VS Code 같은 개발 환경과 함께 쓰면 파일 탐색, 코드 수정, 테스트 확인 흐름이 더 자연스러워집니다.</p>
+          <div class="tool-card-grid">
+            <article class="tool-card">
+              <div class="tool-icon">VS</div>
+              <h3>프로젝트 작업대</h3>
+              <p><strong>파일 탐색, 편집, 검색</strong>을 한 화면에서 처리해 코드 구조를 빠르게 파악합니다.</p>
+            </article>
+            <article class="tool-card">
+              <div class="tool-icon">TM</div>
+              <h3>내장 터미널</h3>
+              <p>앱 실행, 패키지 설치, Claude Code 실행, 테스트 명령을 편집기 안에서 바로 다룹니다.</p>
+            </article>
+            <article class="tool-card">
+              <div class="tool-icon">EX</div>
+              <h3>확장 프로그램</h3>
+              <p>언어 지원, 포맷터, 린터, Git 도구를 추가해 프로젝트별 작업 환경을 맞춥니다.</p>
+            </article>
+          </div>
+
+          <div class="install-grid">
+            <article class="install-card">
+              <h3>VS Code가 하는 일</h3>
+              <ul>
+                <li>프로젝트 폴더를 열고 파일, 터미널, Git 변경사항을 한 화면에서 관리합니다.</li>
+                <li>확장 프로그램으로 언어 지원, 포맷터, 린터, 데이터베이스 도구를 추가할 수 있습니다.</li>
+                <li>내장 터미널에서 Claude Code, Git, 패키지 매니저 명령을 바로 실행할 수 있습니다.</li>
+              </ul>
+            </article>
+            <article class="install-card">
+              <h3>기본 사용 흐름</h3>
+              <ol>
+                <li>VS Code를 설치하고 프로젝트 폴더를 엽니다.</li>
+                <li>필요한 언어 확장과 포맷터를 설치합니다.</li>
+                <li>내장 터미널에서 의존성을 설치하고 앱을 실행합니다.</li>
+                <li>소스 제어 패널에서 변경 파일을 확인하고 커밋합니다.</li>
+              </ol>
+            </article>
+          </div>
+
+          <h3>Claude와 함께 쓰는 방법</h3>
+          <div class="code">VS Code에서 이 프로젝트를 열었어. 처음 볼 파일 순서를 알려줘.
+
+현재 열린 파일의 역할을 초보자도 이해할 수 있게 설명해줘.
+
+이 오류 메시지를 기준으로 원인 후보와 확인 순서를 정리해줘.
+
+수정 후 어떤 테스트와 수동 확인을 해야 하는지 체크리스트로 만들어줘.</div>
+          <div class="callout">
+            Claude Code를 VS Code와 함께 사용할 때도 실제 파일 변경과 명령 실행은 사용자가 확인해야 합니다. 특히 삭제, 배포, 데이터베이스 변경 명령은 실행 전에 영향 범위를 따로 점검하세요.
+          </div>
+        </section>
+
+        <section id="supabase" data-topic="supabase">
+          <span class="badge">백엔드와 데이터베이스</span>
+          <h2>Supabase 소개와 사용방법</h2>
+          <p class="lead">Supabase는 PostgreSQL 데이터베이스, 인증, 스토리지, 실시간 기능, 서버리스 함수를 제공하는 백엔드 플랫폼입니다. 프론트엔드 앱에 로그인, 데이터 저장, 파일 업로드 같은 기능을 빠르게 붙일 때 유용합니다.</p>
+          <div class="tool-card-grid">
+            <article class="tool-card">
+              <div class="tool-icon">DB</div>
+              <h3>PostgreSQL 데이터</h3>
+              <p><strong>테이블, 관계, SQL</strong>을 기반으로 앱의 핵심 데이터를 안정적으로 저장합니다.</p>
+            </article>
+            <article class="tool-card">
+              <div class="tool-icon">AU</div>
+              <h3>인증과 권한</h3>
+              <p>로그인, 세션, Row Level Security 정책으로 사용자별 접근 범위를 관리합니다.</p>
+            </article>
+            <article class="tool-card">
+              <div class="tool-icon">API</div>
+              <h3>앱 백엔드</h3>
+              <p>스토리지, 실시간 구독, Edge Functions로 프론트엔드에 필요한 백엔드 기능을 붙입니다.</p>
+            </article>
+          </div>
+
+          <div class="install-grid">
+            <article class="install-card">
+              <h3>Supabase가 하는 일</h3>
+              <ul>
+                <li>PostgreSQL 기반 데이터베이스와 SQL 편집기를 제공합니다.</li>
+                <li>이메일, 소셜 로그인, 세션 관리 같은 인증 기능을 제공합니다.</li>
+                <li>파일 스토리지, 실시간 구독, Edge Functions를 통해 앱 백엔드를 구성합니다.</li>
+              </ul>
+            </article>
+            <article class="install-card">
+              <h3>기본 사용 흐름</h3>
+              <ol>
+                <li>Supabase에서 프로젝트를 만들고 데이터베이스 리전을 선택합니다.</li>
+                <li>테이블을 설계하고 필요한 컬럼과 관계를 만듭니다.</li>
+                <li>Row Level Security 정책으로 사용자가 볼 수 있는 데이터를 제한합니다.</li>
+                <li>앱에 Supabase URL과 공개 anon key를 연결하고 CRUD 기능을 구현합니다.</li>
+              </ol>
+            </article>
+          </div>
+
+          <h3>Claude와 함께 쓰는 방법</h3>
+          <div class="code">이 앱에 필요한 Supabase 테이블 스키마를 설계해줘.
+
+사용자별 데이터만 보이도록 RLS 정책 초안을 작성해줘.
+
+Supabase 클라이언트를 사용해서 로그인과 로그아웃 코드를 추가해줘.
+
+데이터가 저장되지 않는 원인을 프론트엔드, 정책, 환경변수 관점에서 점검해줘.</div>
+          <div class="callout warning">
+            Supabase의 service role key는 서버 전용 비밀값입니다. 브라우저 코드, GitHub 공개 저장소, Claude 대화에 그대로 붙여 넣지 마세요.
+          </div>
+        </section>
+
+        <section id="supabase-storage" data-topic="supabase">
+          <span class="badge">파일 관리</span>
+          <h2>Supabase 스토리지</h2>
+          <p class="lead">Supabase Storage는 이미지, 문서, 사용자 업로드 파일 같은 객체 파일을 bucket 단위로 저장하고 관리하는 기능입니다. 데이터베이스 테이블과 마찬가지로 접근 정책을 함께 설계해야 안전합니다.</p>
+          <div class="install-grid">
+            <article class="install-card">
+              <h3>사용 흐름</h3>
+              <ol>
+                <li>프로젝트에서 bucket을 만듭니다.</li>
+                <li>공개 파일인지, 로그인 사용자만 접근할 파일인지 결정합니다.</li>
+                <li>업로드 경로 규칙을 정합니다. 예: <code>user_id/avatar.png</code></li>
+                <li>Storage 정책으로 읽기, 업로드, 삭제 권한을 제한합니다.</li>
+              </ol>
+            </article>
+            <article class="install-card">
+              <h3>주의할 점</h3>
+              <ul>
+                <li>개인 파일 bucket은 공개로 열지 않습니다.</li>
+                <li>파일명만 믿지 말고 사용자 ID와 정책으로 소유권을 확인합니다.</li>
+                <li>이미지 업로드는 파일 크기, 확장자, MIME 타입 제한을 함께 둡니다.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="supabase-rls" data-topic="supabase">
+          <span class="badge">권한 정책</span>
+          <h2>Supabase RLS</h2>
+          <p class="lead">RLS(Row Level Security)는 테이블의 각 행에 대해 누가 읽고, 만들고, 수정하고, 삭제할 수 있는지 SQL 정책으로 제한하는 Postgres 보안 기능입니다. Supabase는 브라우저에서 안전하게 데이터에 접근하려면 RLS를 켜고 정책을 작성하는 흐름을 권장합니다.</p>
+          <div class="code">alter table todos enable row level security;
+
+create policy "Users can read their own todos"
+on todos for select
+to authenticated
+using (auth.uid() = user_id);</div>
+          <div class="callout warning">
+            RLS를 켜기만 하면 끝이 아닙니다. 정책이 없으면 publishable/anon key로 접근하는 사용자는 데이터를 볼 수 없습니다. SELECT, INSERT, UPDATE, DELETE별로 필요한 정책을 명확히 작성하세요.
+          </div>
+        </section>
+
+        <section id="supabase-security" data-topic="supabase">
+          <span class="badge">운영 보안</span>
+          <h2>Supabase 보안</h2>
+          <div class="checklist">
+            <div class="check">service role key는 서버 전용으로만 사용하고 브라우저 코드에 넣지 않습니다.</div>
+            <div class="check">public schema의 노출 테이블은 RLS와 정책을 확인합니다.</div>
+            <div class="check">프로덕션 배포 전 Auth redirect URL, CORS, 환경변수를 점검합니다.</div>
+            <div class="check">스토리지 bucket 공개 여부와 파일 접근 정책을 별도로 검토합니다.</div>
+            <div class="check">데이터베이스 백업, 모니터링, 쿼리 성능, 인덱스를 운영 전 확인합니다.</div>
+            <div class="check">민감한 값은 GitHub, Vercel, 로컬 파일에 평문으로 남기지 않습니다.</div>
+          </div>
+        </section>
+
+        <section id="supabase-vector" data-topic="supabase">
+          <span class="badge">검색과 임베딩</span>
+          <h2>Supabase 벡터 DB</h2>
+          <p class="lead">Supabase는 PostgreSQL의 pgvector 확장을 통해 임베딩 벡터를 저장하고 유사도 검색을 수행할 수 있습니다. 문서 검색, FAQ 검색, 추천, RAG 구조를 만들 때 활용합니다.</p>
+          <div class="install-grid">
+            <article class="install-card">
+              <h3>기본 구성</h3>
+              <ol>
+                <li>pgvector 확장을 활성화합니다.</li>
+                <li>문서나 데이터 조각을 임베딩으로 변환합니다.</li>
+                <li>embedding 컬럼에 벡터를 저장합니다.</li>
+                <li>쿼리 문장도 임베딩으로 변환해 가까운 벡터를 검색합니다.</li>
+              </ol>
+            </article>
+            <article class="install-card">
+              <h3>Claude 활용 예시</h3>
+              <div class="code">Supabase pgvector로 RAG 검색 테이블을 설계해줘.
+
+문서 chunk 크기, metadata 컬럼, 유사도 검색 SQL 예시를 제안해줘.</div>
+            </article>
+          </div>
+        </section>
+
+        <section id="supabase-ai" data-topic="supabase">
+          <span class="badge">AI 앱 구성</span>
+          <h2>Supabase AI</h2>
+          <p class="lead">Supabase의 AI 활용은 데이터베이스, 벡터 검색, Edge Functions, 인증을 묶어 AI 기능을 앱 안에 넣는 방식으로 접근하면 이해하기 쉽습니다. 예를 들어 사용자 문서를 저장하고, 임베딩 검색으로 관련 내용을 찾은 뒤, Claude 같은 모델에 컨텍스트로 전달할 수 있습니다.</p>
+          <div class="cards">
+            <article class="card">
+              <h3>RAG 검색</h3>
+              <p>문서를 chunk로 나누고 embedding을 저장한 뒤 질문과 가장 가까운 문서를 검색합니다.</p>
+            </article>
+            <article class="card">
+              <h3>Edge Functions</h3>
+              <p>브라우저에 비밀 키를 노출하지 않고 서버 측에서 모델 호출, 임베딩 생성, 권한 검사를 처리합니다.</p>
+            </article>
+            <article class="card">
+              <h3>사용자별 데이터</h3>
+              <p>Auth와 RLS를 함께 사용해 각 사용자가 자신의 문서와 검색 결과만 볼 수 있게 만듭니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="vercel" data-topic="vercel">
+          <span class="badge">배포와 운영</span>
+          <h2>Vercel 소개와 사용방법</h2>
+          <p class="lead">Vercel은 프론트엔드 웹앱을 빠르게 배포하고 미리보기 환경을 만들 수 있는 플랫폼입니다. GitHub 저장소와 연결하면 커밋이나 PR마다 자동으로 빌드와 배포가 실행됩니다.</p>
+          <div class="tool-card-grid">
+            <article class="tool-card">
+              <div class="tool-icon">DP</div>
+              <h3>자동 배포</h3>
+              <p><strong>GitHub 저장소</strong>와 연결해 커밋마다 빌드하고 배포 결과를 URL로 확인합니다.</p>
+            </article>
+            <article class="tool-card">
+              <div class="tool-icon">PV</div>
+              <h3>미리보기 환경</h3>
+              <p>Pull Request마다 preview deployment를 만들어 변경 화면을 배포 전 검토합니다.</p>
+            </article>
+            <article class="tool-card">
+              <div class="tool-icon">OP</div>
+              <h3>운영 설정</h3>
+              <p>환경변수, 도메인, 빌드 로그, 배포 이력을 관리해 서비스 운영 상태를 확인합니다.</p>
+            </article>
+          </div>
+
+          <div class="install-grid">
+            <article class="install-card">
+              <h3>Vercel이 하는 일</h3>
+              <ul>
+                <li>Next.js, React, Vue, Svelte 등 다양한 웹 프로젝트를 배포합니다.</li>
+                <li>Pull request마다 preview deployment를 만들어 변경사항을 눈으로 확인할 수 있습니다.</li>
+                <li>환경변수, 도메인, 빌드 로그, 배포 이력을 관리합니다.</li>
+              </ul>
+            </article>
+            <article class="install-card">
+              <h3>기본 사용 흐름</h3>
+              <ol>
+                <li>Vercel에 로그인하고 GitHub 저장소를 가져옵니다.</li>
+                <li>프레임워크, 빌드 명령, 출력 폴더를 확인합니다.</li>
+                <li>필요한 환경변수를 등록하고 첫 배포를 실행합니다.</li>
+                <li>배포 URL에서 화면을 확인하고, 문제가 있으면 빌드 로그를 점검합니다.</li>
+              </ol>
+            </article>
+          </div>
+
+          <h3>Claude와 함께 쓰는 방법</h3>
+          <div class="code">이 프로젝트를 Vercel에 배포하려면 필요한 설정을 점검해줘.
+
+빌드 로그를 보고 실패 원인과 수정 방법을 단계별로 설명해줘.
+
+환경변수 목록을 정리하고 어떤 값이 production에 필요한지 알려줘.
+
+배포 전에 SEO, 접근성, 모바일 화면에서 확인할 항목을 체크리스트로 만들어줘.</div>
+          <div class="callout">
+            Vercel 배포 문제는 환경변수 누락, 빌드 명령 오류, Node 버전 차이, 서버 전용 코드가 브라우저에 포함된 경우에 자주 발생합니다. Claude에게 로그 전체와 프로젝트 구조를 함께 주면 훨씬 빨리 좁힐 수 있습니다.
+          </div>
+        </section>
+
+        <section id="security" data-topic="claude">
+          <span class="badge">안전 사용</span>
+          <h2>보안과 개인정보 체크</h2>
+          <p class="lead">AI 도구는 강력하지만, 민감한 정보와 실행 권한을 다룰 때는 사용자가 경계를 정해야 합니다.</p>
+          <div class="checklist">
+            <div class="check">비밀번호, API 키, 주민등록번호, 결제 정보는 대화에 넣지 않습니다.</div>
+            <div class="check">회사 자료는 조직의 AI 사용 정책과 데이터 처리 기준을 먼저 확인합니다.</div>
+            <div class="check">Claude Code가 제안한 명령은 실행 전에 목적과 영향 범위를 확인합니다.</div>
+            <div class="check">삭제, 배포, 결제, 권한 변경처럼 되돌리기 어려운 작업은 별도로 검토합니다.</div>
+            <div class="check">공식 다운로드 페이지와 공식 앱스토어만 사용합니다.</div>
+            <div class="check">중요한 산출물은 사실 확인, 보안 검토, 사람의 최종 승인을 거칩니다.</div>
+          </div>
+        </section>
+
+        <section id="troubleshooting" data-topic="claude">
+          <span class="badge">문제 해결</span>
+          <h2>자주 만나는 문제</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>문제</th>
+                  <th>확인할 것</th>
+                  <th>해결 방법</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>claude</code> 명령을 찾을 수 없음</td>
+                  <td>설치가 끝났는지, 터미널을 새로 열었는지, PATH가 적용됐는지 확인</td>
+                  <td><code>claude --version</code> 또는 <code>claude doctor</code>를 실행하고 설치 안내를 다시 확인합니다.</td>
+                </tr>
+                <tr>
+                  <td>Windows 명령 오류</td>
+                  <td>PowerShell과 CMD 명령을 혼용했는지 확인</td>
+                  <td>PowerShell은 <code>irm ... | iex</code>, CMD는 <code>install.cmd</code> 명령을 사용합니다.</td>
+                </tr>
+                <tr>
+                  <td>로그인 반복 요청</td>
+                  <td>브라우저 팝업 차단, 회사 네트워크, 계정 유형 확인</td>
+                  <td>다른 브라우저로 인증하거나 <code>/login</code>으로 재인증합니다.</td>
+                </tr>
+                <tr>
+                  <td>Claude Code 접근 불가</td>
+                  <td>계정 플랜과 조직 권한 확인</td>
+                  <td>Pro, Max, Team, Enterprise, Console 또는 지원 클라우드 접근 권한이 있는지 확인합니다.</td>
+                </tr>
+                <tr>
+                  <td>응답 품질이 낮음</td>
+                  <td>맥락, 목표, 출력 형식이 충분한지 확인</td>
+                  <td>샘플, 파일, 제약 조건, 원하는 형식을 추가해 다시 요청합니다.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="sources" data-topic="claude">
+          <span class="badge">참고</span>
+          <h2>공식 링크와 참고 자료</h2>
+          <p>아래 링크는 설치 명령, 앱 다운로드, 지원 기기, Claude Code 사용 조건을 확인하기 위한 공식 페이지입니다.</p>
+          <ul class="source-list">
+            <li><a href="https://claude.com/download" target="_blank" rel="noreferrer">Claude 공식 다운로드 페이지</a></li>
+            <li><a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noreferrer">Claude Code 공식 설치 문서</a></li>
+            <li><a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noreferrer">Claude Code 공식 빠른 시작 문서</a></li>
+            <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noreferrer">Claude Docs: Prompt caching</a></li>
+            <li><a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a></li>
+            <li><a href="https://docs.github.com/en/get-started/start-your-journey/about-github-and-git" target="_blank" rel="noreferrer">GitHub Docs: GitHub와 Git 소개</a></li>
+            <li><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories" target="_blank" rel="noreferrer">GitHub Docs: 저장소 소개</a></li>
+            <li><a href="https://docs.github.com/en/get-started/using-github/github-flow" target="_blank" rel="noreferrer">GitHub Docs: GitHub Flow</a></li>
+            <li><a href="https://docs.github.com/en/actions/get-started/understand-github-actions" target="_blank" rel="noreferrer">GitHub Docs: GitHub Actions</a></li>
+            <li><a href="https://code.visualstudio.com" target="_blank" rel="noreferrer">Visual Studio Code</a></li>
+            <li><a href="https://supabase.com/docs" target="_blank" rel="noreferrer">Supabase 문서</a></li>
+            <li><a href="https://supabase.com/docs/guides/storage" target="_blank" rel="noreferrer">Supabase Docs: Storage</a></li>
+            <li><a href="https://supabase.com/docs/guides/database/postgres/row-level-security" target="_blank" rel="noreferrer">Supabase Docs: RLS</a></li>
+            <li><a href="https://supabase.com/docs/guides/database/extensions/pgvector" target="_blank" rel="noreferrer">Supabase Docs: pgvector</a></li>
+            <li><a href="https://supabase.com/docs/guides/ai" target="_blank" rel="noreferrer">Supabase Docs: AI &amp; Vectors</a></li>
+            <li><a href="https://vercel.com/docs" target="_blank" rel="noreferrer">Vercel 문서</a></li>
+            <li><a href="https://claude.ai" target="_blank" rel="noreferrer">Claude 웹 앱</a></li>
+            <li><a href="https://console.anthropic.com" target="_blank" rel="noreferrer">Anthropic Console</a></li>
+          </ul>
+          <div class="callout">
+            이 페이지의 설치 명령과 요구사항은 2026년 6월 22일 기준 공식 문서를 확인해 정리했습니다. 서비스 조건과 기능은 바뀔 수 있으므로 실제 설치 전에는 공식 문서를 한 번 더 확인하세요.
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <div class="footer-grid">
+          <div>
+            <h2>Claude 개발 도구 설치 가이드</h2>
+            <p>Claude, GitHub, Supabase, Vercel, VS Code를 처음 연결하는 사람을 위해 설치 순서와 기본 사용 흐름을 한 페이지에 정리한 단일 HTML 가이드입니다.</p>
+          </div>
+          <div>
+            <h3>만든 사람</h3>
+            <p>Codex와 함께 제작<br>2026년 6월 22일</p>
+          </div>
+          <div>
+            <h3>바로가기</h3>
+            <nav class="footer-links" aria-label="푸터 링크">
+              <a href="https://claude.ai" target="_blank" rel="noreferrer">Claude 웹 앱</a>
+              <a href="https://claude.com/download" target="_blank" rel="noreferrer">Claude 다운로드</a>
+              <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="https://supabase.com/docs" target="_blank" rel="noreferrer">Supabase 문서</a>
+              <a href="https://vercel.com/docs" target="_blank" rel="noreferrer">Vercel 문서</a>
+              <a href="https://code.visualstudio.com" target="_blank" rel="noreferrer">VS Code</a>
+            </nav>
+          </div>
+        </div>
+        <div class="footer-bottom">로컬에서 바로 열 수 있는 단일 파일 웹페이지입니다. 공식 서비스 조건과 설치 명령은 변경될 수 있으니 실제 설치 전 공식 문서를 확인하세요.</div>
+      </footer>
+    </main>
+  </div>
+  <script>
+    const tabButtons = document.querySelectorAll(".tab-button");
+    const logoHomeButton = document.querySelector(".logo-lockup");
+    const homeToolCards = document.querySelectorAll(".home-tool-card[data-jump-tab]");
+    const copyStepButtons = document.querySelectorAll(".copy-step[data-copy]");
+    const topicSections = document.querySelectorAll("section[data-topic]");
+    const topicLinks = document.querySelectorAll(".nav a[data-topic]");
+    const navGroups = document.querySelectorAll(".nav-group[data-topic]");
+    const topicStart = {
+      manual: "manual-start",
+      claude: "overview",
+      github: "github",
+      supabase: "supabase",
+      vercel: "vercel",
+      vscode: "vscode"
+    };
+
+    function showTopic(topic, shouldScroll, activeTab) {
+      const selectedTab = activeTab || topic;
+      tabButtons.forEach((button) => {
+        button.setAttribute("aria-selected", String(button.dataset.tab === selectedTab));
+      });
+
+      topicSections.forEach((section) => {
+        section.hidden = section.dataset.topic !== topic;
+      });
+
+      topicLinks.forEach((link) => {
+        link.hidden = false;
+      });
+
+      navGroups.forEach((group) => {
+        group.hidden = group.dataset.topic !== topic;
+      });
+
+      if (shouldScroll) {
+        const target = document.getElementById(topicStart[topic]);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+
+    tabButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const topic = button.dataset.topicTarget || button.dataset.tab;
+        showTopic(topic, true, button.dataset.tab);
+      });
+    });
+
+    if (logoHomeButton) {
+      logoHomeButton.addEventListener("click", () => showTopic("manual", true, "manual"));
+    }
+
+    homeToolCards.forEach((card) => {
+      card.addEventListener("click", () => showTopic(card.dataset.jumpTab, true));
+    });
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      return Promise.resolve();
+    }
+
+    copyStepButtons.forEach((button) => {
+      button.addEventListener("click", async () => {
+        await copyText(button.dataset.copy);
+        const originalText = button.textContent;
+        button.textContent = "완료";
+        button.classList.add("copied");
+        setTimeout(() => {
+          button.textContent = originalText;
+          button.classList.remove("copied");
+        }, 1400);
+      });
+    });
+
+    topicLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        const topic = link.dataset.topic;
+        if (topic) {
+          showTopic(topic, false);
+        }
+      });
+    });
+
+    showTopic("manual", false, "manual");
+  </script>
+</body>
+</html>
